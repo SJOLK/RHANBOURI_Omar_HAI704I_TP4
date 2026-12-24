@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package hai704i.agence.v1;
+
+option java_multiple_files = true;
+option java_package = "hai704i.agence.contrat.v1";
+option java_outer_classname = "AgenceProto";
+
+// Services proposes par l'agence
+service AgenceService {
+
+  rpc RechercherOffres(RechercherOffresRequest)
+      returns (stream EvenementRecherche);
+
+  rpc ConsulterOffre(ConsulterOffreRequest)
+      returns (ConsulterOffreResponse);
+
+  rpc ObtenirPhoto(ObtenirPhotoRequest)
+      returns (ObtenirPhotoResponse);
+
+  rpc Reserver(ReserverRequest)
+      returns (ReserverResponse);
+}
+
+// Informations du sejour
+message Sejour {
+  string date_arrivee = 1;
+  string date_depart = 2;
+  int32 nombre_personnes = 3;
+}
+
+// Offre proposee par une agence
+message Offre {
+  string id_offre = 1;
+  string id_agence = 2;
+  string id_hotel = 3;
+  string nom_hotel = 4;
+  string ville = 5;
+  int32 nombre_etoiles = 6;
+  string id_chambre = 7;
+  string type_chambre = 8;
+  int32 nombre_lits = 9;
+  Sejour sejour = 10;
+  int64 prix_total_centimes = 11;
+}
+
+// Causes d'echec d'un appel vers un hotel
+enum CauseEchec {
+  CAUSE_NON_PRECISEE = 0;
+  DEMANDE_INVALIDE = 1;
+  HOTEL_TROP_LENT = 2;
+  OFFRE_INTROUVABLE = 3;
+  CONFLIT_IDEMPOTENCE = 4;
+  OPERATION_NON_AUTORISEE = 5;
+  RESERVATION_IMPOSSIBLE = 6;
+  APPEL_ANNULE = 7;
+  ERREUR_INTERNE_HOTEL = 8;
+  HOTEL_INJOIGNABLE = 9;
+  AUTHENTIFICATION_REFUSEE = 10;
+  ERREUR_DISTANTE_INCONNUE = 11;
+}
+
+// Informations sur un hotel en echec
+message EchecHotel {
+  string id_hotel = 1;
+  CauseEchec cause = 2;
+  string message = 3;
+}
+
+// Recherche des offres
+message RechercherOffresRequest {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;
+}
+
+// Element transmis dans le flux de recherche
+message EvenementRecherche {
+  oneof evenement {
+    Offre offre = 1;
+    EchecHotel echec = 2;
+  }
+}
+
+// Consultation d'une offre
+message ConsulterOffreRequest {
+  string id_offre = 1;
+}
+
+message ConsulterOffreResponse {
+  Offre offre = 1;
+}
+
+// Recuperation de la photo
+message ObtenirPhotoRequest {
+  string id_offre = 1;
+}
+
+message ObtenirPhotoResponse {
+  bytes contenu = 1;
+  string type_media = 2;
+}
+
+// Reservation d'une offre
+message ReserverRequest {
+  string id_offre = 1;
+  Sejour sejour = 2;
+  string nom_client = 3;
+  string prenom_client = 4;
+  string cle_idempotence = 5;
+}
+
+message ReserverResponse {
+  string reference_reservation = 1;
+  string id_offre = 2;
+  string id_agence = 3;
+  string id_hotel = 4;
+  Sejour sejour = 5;
+  int64 prix_total_centimes = 6;
+}

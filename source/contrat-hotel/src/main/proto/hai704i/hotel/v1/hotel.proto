@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package hai704i.hotel.v1;
+
+option java_multiple_files = true;
+option java_package = "hai704i.hotel.contrat.v1";
+option java_outer_classname = "HotelProto";
+
+// Service expose par chaque hotel
+service HotelService {
+
+  rpc RechercherOffres (RechercherOffresRequest)
+      returns (RechercherOffresResponse);
+
+  rpc ConsulterOffre (ConsulterOffreRequest)
+      returns (ConsulterOffreResponse);
+
+  rpc ObtenirPhoto (ObtenirPhotoRequest)
+      returns (ObtenirPhotoResponse);
+
+  rpc Reserver (ReserverRequest)
+      returns (ReserverResponse);
+}
+
+// Informations sur le sejour
+message Sejour {
+  string date_arrivee = 1;
+  string date_depart = 2;
+  int32 nombre_personnes = 3;
+}
+
+// Adresse de l'hotel
+message Adresse {
+  string pays = 1;
+  string ville = 2;
+  string rue = 3;
+  string numero = 4;
+}
+
+// Informations sur l'hotel
+message Hotel {
+  string id_hotel = 1;
+  string nom = 2;
+  Adresse adresse = 3;
+  int32 nombre_etoiles = 4;
+}
+
+// Informations sur une chambre
+message Chambre {
+  string id_chambre = 1;
+  string type = 2;
+  int32 nombre_lits = 3;
+}
+
+// Offre proposee a une agence
+message Offre {
+  string id_offre = 1;
+  Hotel hotel = 2;
+  Chambre chambre = 3;
+  Sejour sejour = 4;
+  int64 prix_total_centimes = 5;
+  bool petit_dejeuner_inclus = 6;
+}
+
+// Recherche des offres
+message RechercherOffresRequest {
+  Sejour sejour = 1;
+  optional int64 prix_max_centimes = 2;
+}
+
+message RechercherOffresResponse {
+  repeated Offre offres = 1;
+}
+
+// Consultation d'une offre
+message ConsulterOffreRequest {
+  string id_offre = 1;
+}
+
+message ConsulterOffreResponse {
+  Offre offre = 1;
+}
+
+// Recuperation de la photo
+message ObtenirPhotoRequest {
+  string id_offre = 1;
+}
+
+message ObtenirPhotoResponse {
+  bytes contenu = 1;
+  string type_media = 2;
+}
+
+// Reservation d'une offre
+message ReserverRequest {
+  string id_offre = 1;
+  Sejour sejour = 2;
+  string nom_client = 3;
+  string prenom_client = 4;
+  string cle_idempotence = 5;
+}
+
+message ReserverResponse {
+  string reference_reservation = 1;
+  string id_offre = 2;
+  Sejour sejour = 3;
+  int64 prix_total_centimes = 4;
+}

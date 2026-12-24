@@ -1,0 +1,21 @@
+﻿# Maven
+target/
+*.class
+*.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Bases de donnees
+donnees/
+*.mv.db
+*.trace.db
+
+# Photos recues
+photos-reçues/
+
+# Fichiers temporaires
+*.log
+*.zip
+*.mp4
