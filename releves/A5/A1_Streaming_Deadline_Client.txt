@@ -1,0 +1,58 @@
+PS C:\Users\omarr\Desktop\School UM\Architectures logicielles distribuée\TP4\TP4> $requete = @'
+>> {
+>>     "sejour": {
+>>         "date_arrivee": "2027-08-01",
+>>         "date_depart": "2027-08-05",
+>>         "nombre_personnes": 2
+>>     }
+>> }
+>> '@
+PS C:\Users\omarr\Desktop\School UM\Architectures logicielles distribuée\TP4\TP4> $requete | grpcurl -plaintext -max-time 1.5 -d '@' localhost:9191 hai704i.agence.v1.AgenceService/RechercherOffres
+{
+  "echec": {
+    "id_hotel": "H3",
+    "cause": "HOTEL_INJOIGNABLE",
+    "message": "L'hotel est actuellement injoignable"
+  }
+}
+{
+  "offre": {
+    "id_offre": "H1:C2:2027-08-01:2027-08-05:2",
+    "id_agence": "A1",
+    "id_hotel": "H1",
+    "nom_hotel": "Hotel Mediterranee",
+    "ville": "Montpellier",
+    "nombre_etoiles": 4,
+    "id_chambre": "C2",
+    "type_chambre": "Double",
+    "nombre_lits": 2,
+    "sejour": {
+      "date_arrivee": "2027-08-01",
+      "date_depart": "2027-08-05",
+      "nombre_personnes": 2
+    },
+    "prix_total_centimes": "32400"
+  }
+}
+{
+  "offre": {
+    "id_offre": "H1:C3:2027-08-01:2027-08-05:2",
+    "id_agence": "A1",
+    "id_hotel": "H1",
+    "nom_hotel": "Hotel Mediterranee",
+    "ville": "Montpellier",
+    "nombre_etoiles": 4,
+    "id_chambre": "C3",
+    "type_chambre": "Familiale",
+    "nombre_lits": 4,
+    "sejour": {
+      "date_arrivee": "2027-08-01",
+      "date_depart": "2027-08-05",
+      "nombre_personnes": 2
+    },
+    "prix_total_centimes": "54000"
+  }
+}
+ERROR:
+  Code: DeadlineExceeded
+  Message: context deadline exceeded
