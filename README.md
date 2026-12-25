@@ -221,4 +221,4 @@ Créer une autre requête gRPC vers localhost:9191 (A1) ou localhost:9192 (A2). 
 
 RechercherOffres reprend le séjour ci-dessus et renvoie un flux d’événements offre ou echec. Pour ConsulterOffre, ObtenirPhoto et Reserver, utiliser les champs proposés par Postman et l’identifiant composite fourni par l’agence (ex. H1:C2:2027-12-10:2027-12-14:2). Pour réserver, conserver la même clé et le même contenu lors du rejeu. Observer les statuts et la fin du flux.
 
-> Les relevés A0, A3, A4 et A7 sont joints dans releves/. Le TP couvre la partie A ; aucun bonus B à E n’est revendiqué. Vidéo : [Voir la démonstration sur YouTube](https://youtu.be/G5yAfBlqnBA).
+> Les relevés A0, A3, A4 et A7 sont joints dans releves/. Le TP couvre la partie A ; aucun bonus B à E n’est revendiqué. Vidéo : [Voir la démonstration sur YouTube](https://youtu.be/atuZHUsN5ZY).
